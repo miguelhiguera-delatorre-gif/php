@@ -1,10 +1,8 @@
-
     <?php
     session_start();
 
     if (!isset($_SESSION['carrito'])) {
         $_SESSION['carrito'] = [];
-        $_SESSION['p1'] = [];
     }
 
     if (isset($_POST['boton'])) {
@@ -13,7 +11,6 @@
 
     if (isset($_POST['p1'])) {
         $_SESSION['carrito'][] = "Cerdo minecraft";
-        $_SESSION['p1'][] = "Cerdo minecraft";
     }
 
     if (isset($_POST['p2'])) {
@@ -25,12 +22,8 @@
     }
 
 
-    if (isset($_POST['be1'])) {
-            $_SESSION['p1'] = [];
-    }
-
-
     //ELIMINAR LOS PRODUCTOS 
+
         if (isset($_POST['be1'])) {
         foreach ($_SESSION['carrito'] as $clave => $producto) {
             //Como la clave nos dice la posición , la utilizamos para elimiinar
@@ -58,6 +51,8 @@
                 }
             }
         }
+
+        
     // CONTAR PRODUCTOS
     $contadorp1 = 0;
     $contadorp2 = 0;
@@ -192,7 +187,7 @@
 
                     //Eliminar
                     echo"<form method='post'>";
-                        echo "<button type='submit' name='be1'>Eliminar producto 1</button>";
+                        echo "<button type='submit' name='be2'>Eliminar producto 2</button>";
                     echo"</form>";
 
                     echo"<hr>";
@@ -211,7 +206,7 @@
 
                     //Eliminar
                     echo"<form method='post'>";
-                        echo "<button type='submit' name='be1'>Eliminar producto 1</button>";
+                        echo "<button type='submit' name='be3'>Eliminar producto 3</button>";
                     echo"</form>";
 
                     echo"<hr>";

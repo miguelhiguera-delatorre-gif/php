@@ -1,0 +1,144 @@
+# EXAMEN DWES – Gestión de reservas deportivas
+
+Vamos a desarrollar una aplicación web para gestionar las reservas de instalaciones de un centro deportivo.
+
+La aplicación ya dispone de un sistema de login y registro funcional. Por tanto, no será necesario volver a desarrollar estas partes.
+
+## Parte 1. Clase Reserva
+
+Crear una clase llamada `Reserva` con los siguientes atributos privados:
+
+- `usuario`: usuario que realiza la reserva.
+- `instalacion`: instalación reservada.
+- `dia`: día de la reserva.
+- `hora`: hora seleccionada.
+- `precio`: precio de la reserva.
+- `creacion`: fecha y hora en la que se creó la reserva, mediante `time()`.
+
+La clase tendrá:
+
+- Un constructor que reciba los datos necesarios.
+- Los getters correspondientes.
+- Un método `calcularPrecio()` que devuelva el precio de la reserva según la instalación.
+- Dos atributos estáticos:
+  - `ultima`: instalación de la última reserva creada.
+  - `fecha`: fecha de creación de esa reserva.
+
+Los precios serán:
+
+- Pista de pádel: 12 €.
+- Pista de tenis: 10 €.
+- Pista de fútbol: 25 €.
+
+
+
+
+
+
+
+## Parte 2. Almacenamiento mediante sesiones
+
+Las reservas se almacenarán en un array asociativo dentro de `$_SESSION`.
+
+- El índice será el nombre del usuario.
+- El valor será un array con las reservas de ese usuario.
+- Cada reserva deberá ser un objeto de la clase `Reserva`.
+- Los objetos se almacenarán serializados mediante `serialize()`.
+
+Al recuperar las reservas se utilizará `unserialize()`.
+
+Cada usuario solamente podrá consultar sus propias reservas.
+
+
+
+
+
+## Parte 3. Formulario de reservas
+
+Crear un formulario para realizar una reserva con los siguientes campos:
+
+- Instalación: utilizar un elemento `select` con las tres instalaciones disponibles.
+- Día: utilizar un campo `date`.
+- Hora: utilizar un `select` con varias horas disponibles (10:00, 12:00, 16:00, 18:00 y 20:00).
+
+Al enviar el formulario:
+
+1. Comprobar que todos los campos estén rellenados.
+2. Comprobar que la instalación y la hora seleccionadas sean opciones válidas.
+3. Crear el objeto `Reserva`.
+4. Calcular su precio mediante el método correspondiente.
+5. Guardar la reserva serializada en el array de sesión del usuario.
+
+
+
+
+
+## Parte 4. Consultar reservas
+
+Mostrar una tabla con las reservas del usuario actual.
+
+La tabla tendrá las siguientes columnas:
+
+- Instalación.
+- Día.
+- Hora.
+- Precio.
+
+El nombre de la instalación será un enlace que permitirá consultar los detalles de la reserva en otra zona de la página.
+
+Se deberá utilizar un índice para identificar la reserva seleccionada.
+
+Si el usuario no tiene reservas, se mostrará un mensaje informativo.
+
+
+
+
+
+## Parte 5. Última reserva creada
+
+En la cabecera de la página principal se mostrará:
+
+- La instalación de la última reserva creada por cualquier usuario.
+- La fecha y hora en la que se creó.
+
+Se utilizarán los atributos estáticos `ultima` y `fecha` de la clase `Reserva`.
+
+Los valores deberán conservarse entre diferentes peticiones utilizando la sesión.
+
+
+
+
+
+
+## Parte 6. Eliminar reservas
+
+Cada reserva tendrá un botón para eliminarla.
+
+- Se identificará mediante su índice.
+- Se comprobará que pertenece al usuario actual.
+- Se eliminará únicamente esa reserva.
+- El resto de reservas deberán mantenerse.
+
+
+
+
+
+## Parte 7. Funciones adicionales
+
+Crear un archivo `funciones.php` con las siguientes funciones:
+
+1. `obtenerReservas($usuario)`: devuelve las reservas del usuario indicado.
+2. `contarReservas($usuario)`: devuelve el número de reservas del usuario.
+3. `buscarReserva($usuario, $indice)`: devuelve la reserva indicada si existe, o `false` si no existe.
+
+Estas funciones deberán utilizarse en la página principal para evitar repetir código.
+
+## Condiciones generales
+
+- No se utilizarán ficheros físicos para almacenar reservas.
+- Se utilizará POST/Redirect/GET después de procesar formularios.
+- Se comprobarán los índices recibidos mediante GET y POST.
+- Se utilizarán métodos de la clase para obtener y calcular información.
+- Se utilizarán funciones externas para organizar el código.
+- Las reservas desaparecerán al destruir la sesión.
+- Se deberá evitar mostrar directamente contenido introducido por el usuario sin protegerlo.
